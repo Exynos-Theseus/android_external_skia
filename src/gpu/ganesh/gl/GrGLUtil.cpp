@@ -390,8 +390,10 @@ static GrGLRenderer get_renderer(const char* rendererString, const GrGLExtension
         return GrGLRenderer::kMaliT;
     }
     int mali400Num;
-    if (1 == sscanf(rendererString, "Mali-%d", &mali400Num) && mali400Num >= 400 &&
-        mali400Num < 500) {
+    // Mesa lima reports "Mali400" / "Mali450" (no hyphen); the ARM driver reports "Mali-400 MP".
+    if ((1 == sscanf(rendererString, "Mali-%d", &mali400Num) ||
+         1 == sscanf(rendererString, "Mali%d", &mali400Num)) &&
+        mali400Num >= 400 && mali400Num < 500) {
         return GrGLRenderer::kMali4xx;
     }
 
